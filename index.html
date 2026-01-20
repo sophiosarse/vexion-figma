@@ -1,0 +1,1431 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vexion</title>
+    <meta name="description" content="Manage your satellite internet effortlessly with Vexion app. Control devices, check latency, monitor transfer speeds, and test connection quality in real-time.">
+    <meta name="keywords" content="satellite internet, internet management, speed test, latency monitor, network control, universal app">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Vexion - Universal Satellite Internet Management App">
+    <meta property="og:description" content="Manage your satellite internet effortlessly with Vexion app. Control devices, check latency, monitor transfer speeds, and test connection quality in real-time.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #05050a;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+        .container {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .section {
+            padding: 40px 0;
+        }
+
+        .flex-row {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .flex-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .stack {
+            position: relative;
+        }
+
+        .hero-section {
+            background: linear-gradient(180deg, #05050a 0%, #05050a00 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('../assets/images/img_image.png');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 50px;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .nav-menu {
+            display: none;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 16px;
+            font-weight: 500;
+            color: #7e7e8f;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+        }
+
+        .nav-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-dropdown img {
+            width: 16px;
+            height: 16px;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-signin {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 22px;
+            font-size: 16px;
+            font-weight: 600;
+            border: 1px solid transparent;
+            border-image: linear-gradient(180deg, #e6ddfe26 0%, #e6ddfe26 100%);
+            border-image-slice: 1;
+            box-shadow: 0px 10px 25px #e6ddfe19;
+        }
+
+        .btn-signup {
+            background-color: #ffffff;
+            background-image: url('../assets/images/img_.png');
+            color: #000000;
+            padding: 12px 24px;
+            border-radius: 22px;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0px 0px 35px #a097b47f;
+        }
+
+        /* Hero Content */
+        .hero-content {
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-title-small {
+            font-size: 32px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .hero-title-main {
+            font-size: 48px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 32px;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            font-weight: 500;
+            color: #7e7e8f;
+            margin-bottom: 46px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-learn {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 18px 32px;
+            border-radius: 28px;
+            font-size: 20px;
+            font-weight: 600;
+            border: 1px solid transparent;
+            border-image: linear-gradient(180deg, #e6ddfe26 0%, #e6ddfe26 100%);
+            border-image-slice: 1;
+            box-shadow: 0px 10px 25px #e6ddfe19;
+        }
+
+        .btn-app {
+            background-color: #ffffff;
+            background-image: url('../assets/images/img_.png');
+            color: #000000;
+            padding: 18px 32px;
+            border-radius: 28px;
+            font-size: 20px;
+            font-weight: 600;
+            box-shadow: 0px 0px 35px #a097b47f;
+        }
+
+        /* Phone Images */
+        .phones-container {
+            position: relative;
+            margin: 60px 0;
+        }
+
+        .phones-img {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .satellite-text {
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .satellite-img {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Companies Section */
+        .companies-section {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .companies-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #7e7e8f;
+            margin-bottom: 32px;
+        }
+
+        .companies-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .company-logo {
+            height: 32px;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .company-logo:hover {
+            opacity: 1;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 80px 0;
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .features-logo {
+            width: 140px;
+            height: 30px;
+            margin: 0 auto 12px;
+        }
+
+        .features-title {
+            font-size: 48px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 26px;
+        }
+
+        .features-subtitle {
+            font-size: 16px;
+            font-weight: 500;
+            color: #7e7e8f;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .feature-card {
+            background: linear-gradient(0deg, #ffffff0c 0%, #ffffff0c 100%);
+            border: 1px solid transparent;
+            border-image: linear-gradient(180deg, #e6ddfe3f 0%, #e6ddfe3f 100%);
+            border-image-slice: 1;
+            border-radius: 24px;
+            padding: 32px 24px;
+            box-shadow: 0px 10px 25px #e6ddfe19;
+        }
+
+        .feature-card-main {
+            text-align: center;
+            background-color: #05050a;
+        }
+
+        .feature-circles {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            margin-bottom: 40px;
+        }
+
+        .circle {
+            position: absolute;
+            border: 1px solid transparent;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .circle-1 {
+            width: 558px;
+            height: 558px;
+            border-image: linear-gradient(180deg, #ffffff00 0%, #ffffff 50%, #ffffff00 100%);
+            border-image-slice: 1;
+        }
+
+        .circle-2 {
+            width: 460px;
+            height: 460px;
+            border-image: linear-gradient(180deg, #ffffff00 0%, #ffffff 50%, #ffffff00 100%);
+            border-image-slice: 1;
+        }
+
+        .circle-3 {
+            width: 364px;
+            height: 364px;
+            border-image: linear-gradient(180deg, #ffffff 0%, #ffffff00 100%);
+            border-image-slice: 1;
+        }
+
+        .circle-4 {
+            width: 274px;
+            height: 274px;
+            border-image: linear-gradient(180deg, #ffffff71 0%, #ffffff71 100%);
+            border-image-slice: 1;
+        }
+
+        .feature-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background-image: url('../assets/images/img_vector_138x138.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .feature-card-title {
+            font-size: 24px;
+            font-weight: 500;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .feature-card-desc {
+            font-size: 14px;
+            font-weight: 500;
+            color: #7e7e8f;
+            line-height: 1.5;
+        }
+
+        .feature-visual {
+            margin-bottom: 28px;
+        }
+
+        .latency-card {
+            background: linear-gradient(180deg, #ffffff0c 0%, #ffffff0c 100%);
+            border: 1px solid transparent;
+            border-image: linear-gradient(180deg, #e6ddfe3f 0%, #e6ddfe3f 100%);
+            border-image-slice: 1;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 32px;
+            box-shadow: 0px 13px 33px #e6ddfe19;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .latency-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        .latency-value {
+            font-size: 28px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .latency-unit {
+            font-size: 21px;
+            font-weight: 500;
+            color: #7e7e8f;
+        }
+
+        .latency-label {
+            font-size: 16px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #7e7e8f;
+        }
+
+        .speed-chart {
+            display: flex;
+            align-items: end;
+            gap: 6px;
+            margin-bottom: 16px;
+            height: 64px;
+        }
+
+        .chart-bar {
+            background-color: #ffffff;
+            border-radius: 2px;
+            width: 5px;
+        }
+
+        .chart-bar-inactive {
+            background-color: #3b3b44;
+            opacity: 0.6;
+        }
+
+        .chart-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 6px;
+            color: #7e7e8f;
+            margin-top: 8px;
+        }
+
+        .download-info {
+            margin-bottom: 32px;
+        }
+
+        .download-label {
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #7e7e8f;
+            margin-bottom: 16px;
+        }
+
+        .download-speed {
+            font-size: 24px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .download-speed-large {
+            font-size: 32px;
+        }
+
+        .download-unit {
+            font-size: 16px;
+        }
+
+        /* Internet Section */
+        .internet-section {
+            padding: 80px 0;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .internet-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .internet-text {
+            flex: 1;
+        }
+
+        .internet-visual {
+            flex: 1;
+            position: relative;
+        }
+
+        .internet-title {
+            font-size: 48px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .internet-desc {
+            font-size: 16px;
+            font-weight: 500;
+            color: #7e7e8f;
+            line-height: 1.5;
+            margin-bottom: 40px;
+        }
+
+        .internet-features {
+            display: flex;
+            flex-direction: column;
+            gap: 38px;
+        }
+
+        .internet-feature {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .feature-line {
+            width: 6px;
+            height: 108px;
+            background-color: #3b3b4459;
+            border-radius: 3px;
+        }
+
+        .feature-line-active {
+            background-color: #ffffff;
+        }
+
+        .feature-info h3 {
+            font-size: 24px;
+            font-weight: 500;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .feature-info.inactive h3 {
+            color: #7e7e8f;
+        }
+
+        .feature-info p {
+            font-size: 14px;
+            font-weight: 500;
+            color: #7e7e8f;
+            line-height: 1.5;
+        }
+
+        .phone-visual {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* Installation Section */
+        .installation-section {
+            padding: 80px 0;
+        }
+
+        .installation-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .installation-visual {
+            flex: 1;
+            position: relative;
+        }
+
+        .installation-text {
+            flex: 1;
+        }
+
+        .installation-title {
+            font-size: 48px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 22px;
+        }
+
+        .installation-desc {
+            font-size: 16px;
+            font-weight: 500;
+            color: #7e7e8f;
+            line-height: 1.5;
+            margin-bottom: 48px;
+        }
+
+        .installation-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Management Section */
+        .management-section {
+            padding: 80px 0;
+        }
+
+        .management-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .management-text {
+            flex: 1;
+        }
+
+        .management-visual {
+            flex: 1;
+        }
+
+        .management-title {
+            font-size: 48px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .management-desc {
+            font-size: 16px;
+            font-weight: 500;
+            color: #7e7e8f;
+            line-height: 1.5;
+            margin-bottom: 48px;
+        }
+
+        /* Community Section */
+        .community-section {
+            background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%);
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 24px;
+            margin: 80px 0;
+        }
+
+        .community-title {
+            font-size: 36px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 24px;
+        }
+
+        .community-btn {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 16px 32px;
+            border-radius: 22px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .pricing-header {
+            margin-bottom: 80px;
+        }
+
+        .pricing-title {
+            font-size: 48px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 24px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: linear-gradient(0deg, #ffffff0c 0%, #ffffff0c 100%);
+            border: 1px solid transparent;
+            border-image: linear-gradient(180deg, #e6ddfe3f 0%, #e6ddfe3f 100%);
+            border-image-slice: 1;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0px 10px 25px #e6ddfe19;
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border-image: linear-gradient(180deg, #6366f1 0%, #8b5cf6 100%);
+        }
+
+        .plan-badge {
+            height: 20px;
+            margin-bottom: 8px;
+        }
+
+        .plan-name {
+            font-size: 16px;
+            font-weight: 500;
+            color: #7e7e8f;
+            margin-bottom: 16px;
+        }
+
+        .plan-price {
+            font-size: 48px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 24px;
+        }
+
+        .plan-btn {
+            width: 100%;
+            padding: 12px 28px;
+            border-radius: 22px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 26px;
+        }
+
+        .plan-btn-primary {
+            background-color: #ffffff;
+            color: #000000;
+            box-shadow: 0px 0px 35px #a097b47f;
+        }
+
+        .plan-btn-secondary {
+            background-color: #000000;
+            color: #ffffff;
+            border: 1px solid transparent;
+            border-image: linear-gradient(180deg, #e6ddfe3f 0%, #e6ddfe3f 100%);
+            border-image-slice: 1;
+            box-shadow: 0px 10px 25px #e6ddfe19;
+        }
+
+        .plan-renewal {
+            font-size: 14px;
+            font-weight: 500;
+            color: #7e7e8f;
+            margin-bottom: 24px;
+        }
+
+        .plan-divider {
+            width: 100%;
+            height: 1px;
+            background-color: #8298ab59;
+            margin-bottom: 24px;
+        }
+
+        .plan-features {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .plan-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-icon-check {
+            width: 16px;
+            height: 16px;
+        }
+
+        .feature-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .feature-text-inactive {
+            color: #7e7e8f;
+        }
+
+        .footer {
+            padding: 80px 0 40px;
+            border-top: 1px solid #ebddf3;
+            margin-top: 80px;
+        }
+
+        .footer-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 68px;
+        }
+
+        .footer-line {
+            flex: 1;
+            height: 1px;
+            background-color: #ebddf3;
+        }
+
+        .footer-logo {
+            width: 54px;
+            height: 54px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .footer-link {
+            font-size: 16px;
+            font-weight: 500;
+            color: #7e7e8f;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #ffffff;
+        }
+
+        .footer-app-btn {
+            background-color: #ffffff;
+            color: #000000;
+            padding: 18px 32px;
+            border-radius: 28px;
+            font-size: 20px;
+            font-weight: 600;
+            box-shadow: 0px 0px 35px #a097b47f;
+        }
+
+        .footer-copyright {
+            font-size: 16px;
+            font-weight: 500;
+            color: #7e7e8f;
+        }
+
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            .flex-row {
+                flex-direction: row;
+                gap: 24px;
+            }
+
+            .hero-title-small {
+                font-size: 36px;
+            }
+
+            .hero-title-main {
+                font-size: 56px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .companies-logos {
+                gap: 32px;
+            }
+
+            .features-title {
+                font-size: 56px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 32px;
+            }
+
+            .nav-menu {
+                display: flex;
+            }
+
+            .hero-title-small {
+                font-size: 41px;
+            }
+
+            .hero-title-main {
+                font-size: 64px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .features-title {
+                font-size: 64px;
+            }
+
+            .internet-content {
+                flex-direction: row;
+                gap: 60px;
+            }
+
+            .installation-content {
+                flex-direction: row-reverse;
+                gap: 60px;
+            }
+
+            .management-content {
+                flex-direction: row;
+                gap: 60px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .internet-title,
+            .installation-title,
+            .management-title {
+                font-size: 56px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-title-small {
+                font-size: 41px;
+            }
+
+            .hero-title-main {
+                font-size: 80px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .circle-1 {
+                width: 558px;
+                height: 558px;
+            }
+
+            .circle-2 {
+                width: 460px;
+                height: 460px;
+            }
+
+            .circle-3 {
+                width: 364px;
+                height: 364px;
+            }
+
+            .circle-4 {
+                width: 274px;
+                height: 274px;
+            }
+
+            .internet-title,
+            .installation-title,
+            .management-title {
+                font-size: 64px;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .hero-title-main {
+                font-size: 88px;
+            }
+        }
+
+        .nav-link:hover,
+        .footer-link:hover {
+            color: #ffffff;
+        }
+
+        .btn-signin:hover,
+        .btn-learn:hover,
+        .plan-btn-secondary:hover {
+            background-color: #1a1a1a;
+        }
+
+        .btn-signup:hover,
+        .btn-app:hover,
+        .plan-btn-primary:hover,
+        .footer-app-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 5px 45px #a097b47f;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 15px 35px #e6ddfe25;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 15px 35px #e6ddfe25;
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-4px);
+        }
+    </style>
+
+    <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fvexionsat9037back.builtwithrocket.new&_be=https%3A%2F%2Fappanalytics.rocket.new&_v=0.1.13"></script>
+    <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2"></script>
+</head>
+<body>
+<main class="container">
+    <section class="hero-section">
+        <div class="hero-bg"></div>
+
+        <header class="header">
+            <div class="logo-section">
+                <img src="../assets/images/Sygnet.svg" alt="Vexion Logo" class="logo-img">
+                <span class="logo-text">Vexion</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#features" class="nav-link">Features</a>
+                <div class="nav-dropdown">
+                    <a href="#integrations" class="nav-link">Integrations</a>
+                    <img src="../assets/images/arrow-right.svg" alt="Dropdown arrow">
+                </div>
+                <a href="#company" class="nav-link">Company</a>
+            </nav>
+
+            <div class="auth-buttons">
+                <button class="btn-signin">Sign in</button>
+                <button class="btn-signup">Sign up</button>
+            </div>
+        </header>
+
+        <div class="hero-content">
+            <h1 class="hero-title-small">A</h1>
+            <h1 class="hero-title-main">Universal Application<br>To Manage Your<br>Satellite Internet</h1>
+            <p class="hero-subtitle">Control your internet. Check the latency (ms). Keep an eye on the transfer. Test the speed.</p>
+
+            <div class="hero-buttons">
+                <button class="btn-learn">Learn more</button>
+                <button class="btn-app">Get the app</button>
+            </div>
+        </div>
+
+        <div class="phones-container">
+            <img src="../assets/images/phones.svg" alt="Vexion app on multiple phones" class="phones-img">
+        </div>
+
+        <div class="satellite-text">
+            <img src="../assets/images/image.png" alt="Satellite Internet" class="satellite-img">
+        </div>
+    </section>
+
+    <section class="companies-section">
+        <p class="companies-title">These companies work with us</p>
+        <div class="companies-logos">
+            <img src="../assets/images/logo1.svg" alt="Company logo 1" class="company-logo">
+            <img src="../assets/images/logo2.svg" alt="Company logo 2" class="company-logo">
+            <img src="../assets/images/logo3.svg" alt="Company logo 3" class="company-logo">
+            <img src="../assets/images/logo4.svg" alt="Company logo 4" class="company-logo">
+            <img src="../assets/images/logo5.svg" alt="Company logo 5" class="company-logo">
+        </div>
+    </section>
+
+    <section class="features-section" id="features">
+        <div class="features-header">
+            <img src="../assets/images/vexion-app.png" alt="Vexion App" class="features-logo">
+            <h2 class="features-title">Universal Application</h2>
+            <p class="features-subtitle">Our app makes your internet control smarter than you think.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card feature-card-main">
+                <div class="feature-circles">
+                    <div class="circle circle-1"></div>
+                    <div class="circle circle-2"></div>
+                    <div class="circle circle-3"></div>
+                    <div class="circle circle-4"></div>
+                    <div class="feature-icon"></div>
+                </div>
+                <h3 class="feature-card-title">Universal Application</h3>
+                <p class="feature-card-desc">Control your internet. Check the latency (ms). Keep an eye on the transfer. Test the speed.</p>
+                <button class="btn-app" style="margin-top: 20px; padding: 10px 20px; font-size: 16px;">Get the app</button>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-visual">
+                    <img src="../assets/images/frame1.png" alt="Control interface" style="width: 74px; height: 74px; border-radius: 36px; margin-bottom: 20px;">
+                </div>
+                <h3 class="feature-card-title">Control your internet</h3>
+                <p class="feature-card-desc">Control the connection status of all connected devices with the app.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-visual">
+                    <div class="download-info">
+                        <p class="download-label">Download</p>
+                        <p class="download-speed">
+                            <span class="download-speed-large">420</span>
+                            <span class="download-unit">Mbps</span>
+                        </p>
+                    </div>
+                    <img src="../assets/images/vector1.png" alt="Download chart" style="width: 196px; height: 50px;">
+                </div>
+                <h3 class="feature-card-title">Keep an eye on the transfer</h3>
+                <p class="feature-card-desc">Monitor how much transfer you have used and the download and upload speeds.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="latency-card">
+                    <img src="../assets/images/img_group_deep_purple_50.svg" alt="Latency icon" class="latency-icon">
+                    <div>
+                        <p class="latency-value">29 <span class="latency-unit">ms</span></p>
+                        <p class="latency-label">Latency</p>
+                    </div>
+                </div>
+                <h3 class="feature-card-title">Check the latency</h3>
+                <p class="feature-card-desc">Test and graph your Internet latency across the world in seconds.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-visual">
+                    <div class="speed-chart">
+                        <div class="chart-bar" style="height: 12px;"></div>
+                        <div class="chart-bar" style="height: 42px;"></div>
+                        <div class="chart-bar" style="height: 50px;"></div>
+                        <div class="chart-bar" style="height: 38px;"></div>
+                        <div class="chart-bar" style="height: 26px;"></div>
+                        <div class="chart-bar" style="height: 42px;"></div>
+                        <div class="chart-bar" style="height: 50px;"></div>
+                        <div class="chart-bar" style="height: 42px;"></div>
+                        <div class="chart-bar" style="height: 64px;"></div>
+                        <div class="chart-bar chart-bar-inactive" style="height: 20px;"></div>
+                        <div class="chart-bar chart-bar-inactive" style="height: 20px;"></div>
+                        <div class="chart-bar chart-bar-inactive" style="height: 20px;"></div>
+                        <div class="chart-bar chart-bar-inactive" style="height: 20px;"></div>
+                        <div class="chart-bar chart-bar-inactive" style="height: 20px;"></div>
+                        <div class="chart-bar chart-bar-inactive" style="height: 20px;"></div>
+                        <div class="chart-bar chart-bar-inactive" style="height: 20px;"></div>
+                        <div class="chart-bar chart-bar-inactive" style="height: 20px;"></div>
+                    </div>
+                    <div class="chart-labels">
+                        <span>0</span>
+                        <span>10</span>
+                        <span>20</span>
+                        <span>30</span>
+                        <span>40</span>
+                        <span>60</span>
+                        <span>70</span>
+                        <span>80</span>
+                        <span>90</span>
+                        <span>100</span>
+                    </div>
+                </div>
+                <h3 class="feature-card-title">Test the speed</h3>
+                <p class="feature-card-desc">Measure the speed and quality of your Internet connection using our app.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="internet-section">
+        <div class="internet-content">
+            <div class="internet-text">
+                <img src="../assets/images/vexion-app.png" alt="Vexion App" style="width: 140px; height: 30px; margin-bottom: 12px;">
+                <h2 class="internet-title">Internet made effortless</h2>
+                <p class="internet-desc">Our app makes your internet control smarter than you think.</p>
+                <button class="btn-app">Get the app</button>
+            </div>
+
+            <div class="internet-visual">
+                <img src="../assets/images/phone-horizontal.svg" alt="Phone showing app interface" class="phone-visual">
+            </div>
+
+            <div class="internet-features">
+                <div class="internet-feature">
+                    <div class="feature-line"></div>
+                    <div class="feature-info inactive">
+                        <h3>Check the latency</h3>
+                        <p>Test and graph your Internet latency across the world in seconds.</p>
+                    </div>
+                </div>
+
+                <div class="internet-feature">
+                    <div class="feature-line feature-line-active"></div>
+                    <div class="feature-info">
+                        <h3>Test the speed</h3>
+                        <p>Measure the speed and quality of your Internet connection using our app and the world's most reliable test.</p>
+                    </div>
+                </div>
+
+                <div class="internet-feature">
+                    <div class="feature-line"></div>
+                    <div class="feature-info inactive">
+                        <h3>Control your transfer</h3>
+                        <p>Monitor how much transfer you have used and the download and upload speeds.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="installation-section">
+        <div class="installation-content">
+            <div class="installation-visual">
+                <img src="../assets/images/img_image_1.png" alt="Installation interface" style="width: 576px; height: 500px; border-radius: 24px; border: 1px solid transparent; border-image: linear-gradient(180deg, #e6ddfe3f 0%, #e6ddfe3f 100%); border-image-slice: 1; background: linear-gradient(0deg, #ffffff0c 0%, #ffffff0c 100%);">
+            </div>
+
+            <div class="installation-text">
+                <img src="../assets/images/img_vexion_app_30x140.png" alt="Vexion App" style="width: 140px; height: 30px; margin-bottom: 12px;">
+                <h2 class="installation-title">Easy self installation</h2>
+                <p class="installation-desc">Create an account to determine the best place to set up before installation.</p>
+
+                <div class="installation-buttons">
+                    <button class="btn-signin">Sign in</button>
+                    <button class="btn-signup">Sign up</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="management-section">
+        <div class="management-content">
+            <div class="management-text">
+                <img src="../assets/images/img_vexion_app_30x140.png" alt="Vexion App" style="width: 140px; height: 30px; margin-bottom: 12px;">
+                <h2 class="management-title">Manage your internet</h2>
+                <p class="management-desc">The app helps you customize settings, receive updates, access support and see real-time performance data such as download speed, latency and uptime.</p>
+                <button class="btn-app">Get the app</button>
+            </div>
+
+            <div class="management-visual">
+                <img src="../assets/images/img_image_500x576.png" alt="Management interface" style="width: 576px; height: 500px; border-radius: 24px; border: 1px solid transparent; border-image: linear-gradient(180deg, #e6ddfe3f 0%, #e6ddfe3f 100%); border-image-slice: 1; background: linear-gradient(0deg, #ffffff0c 0%, #ffffff0c 100%);">
+            </div>
+        </div>
+    </section>
+
+    <section class="community-section">
+        <h2 class="community-title">Join to our community</h2>
+        <button class="community-btn">Learn more</button>
+    </section>
+
+    <section class="pricing-section" id="pricing">
+        <div class="pricing-header">
+            <img src="../assets/images/img_vexion_app_30x140.png" alt="Vexion App" class="features-logo">
+            <h2 class="pricing-title">Pricing</h2>
+            <p class="features-subtitle">Upgrade to enable new features.</p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <img src="../assets/images/img_smart.png" alt="Smart plan" class="plan-badge">
+                <p class="plan-name">Simple plan</p>
+                <p class="plan-price">$29.00</p>
+                <button class="plan-btn plan-btn-secondary">Check the offer</button>
+                <p class="plan-renewal">Renewal: $147.99 / year</p>
+                <div class="plan-divider"></div>
+                <div class="plan-features">
+                    <div class="plan-feature">
+                        <img src="../assets/images/img_group_deep_purple_50_16x16.svg" alt="Check" class="feature-icon-check">
+                        <span class="feature-text">10 devices</span>
+                    </div>
+                    <div class="plan-feature">
+                        <img src="../assets/images/img_group_blue_gray_400.svg" alt="Cross" class="feature-icon-check">
+                        <span class="feature-text-inactive">Test speed</span>
+                    </div>
+                    <div class="plan-feature">
+                        <img src="../assets/images/img_group_blue_gray_400.svg" alt="Cross" class="feature-icon-check">
+                        <span class="feature-text-inactive">Statistics</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pricing-card featured">
+                <img src="../assets/images/img_komfort.png" alt="Komfort plan" class="plan-badge">
+                <p class="plan-name">Expanded plan</p>
+                <p class="plan-price">$59.00</p>
+                <button class="plan-btn plan-btn-primary">Check the offer</button>
+                <p class="plan-renewal">Renewal: $307.99 / year</p>
+                <div class="plan-divider"></div>
+                <div class="plan-features">
+                    <div class="plan-feature">
+                        <img src="../assets/images/img_group_deep_purple_50_16x16.svg" alt="Check" class="feature-icon-check">
+                        <span class="feature-text">Unlimited devices</span>
+                    </div>
+                    <div class="plan-feature">
+                        <img src="../assets/images/img_group_deep_purple_50_16x16.svg" alt="Check" class="feature-icon-check">
+                        <span class="feature-text">Test speed</span>
+                    </div>
+                    <div class="plan-feature">
+                        <img src="../assets/images/img_group_blue_gray_400.svg" alt="Cross" class="feature-icon-check">
+                        <span class="feature-text-inactive">Statistics</span>
+                    </div>
+                </div>
+            </div>
+            <div class="pricing-card">
+                <img src="../assets/images/img_pro.png" alt="Pro plan" class="plan-badge">
+                <p class="plan-name">Enterprise plan</p>
+                <p class="plan-price">$69.00</p>
+                <button class="plan-btn plan-btn-secondary">Check the offer</button>
+                <p class="plan-renewal">Renewal: $738.00 / year</p>
+                <div class="plan-divider"></div>
+                <div class="plan-features">
+                    <div class="plan-feature">
+                        <img src="../assets/images/img_group_deep_purple_50_16x16.svg" alt="Check" class="feature-icon-check">
+                        <span class="feature-text">Unlimited devices</span>
+                    </div>
+                    <div class="plan-feature">
+                        <img src="../assets/images/img_group_deep_purple_50_16x16.svg" alt="Check" class="feature-icon-check">
+                        <span class="feature-text">Test speed</span>
+                    </div>
+                    <div class="plan-feature">
+                        <img src="../assets/images/img_group_deep_purple_50_16x16.svg" alt="Check" class="feature-icon-check">
+                        <span class="feature-text">Statistics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-divider">
+            <div class="footer-line"></div>
+            <img src="..assets/images/Sygnet.svg" alt="Vexion Logo" class="footer-logo">
+            <div class="footer-line"></div>
+        </div>
+
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#terms" class="footer-link">Terms of Use</a>
+                <a href="#privacy" class="footer-link">Privacy Policy</a>
+                <a href="#contact" class="footer-link">Contact</a>
+                <a href="#blog" class="footer-link">Blog</a>
+            </div>
+
+            <button class="footer-app-btn">Get the app</button>
+
+            <div class="footer-links">
+                <a href="#pricing" class="footer-link">Pricing</a>
+                <a href="#features" class="footer-link">Features</a>
+                <a href="#integrations" class="footer-link">Integrations</a>
+                <a href="#company" class="footer-link">Company</a>
+            </div>
+        </div>
+
+        <p class="footer-copyright">Copyright © 2022</p>
+    </footer>
+</main>
+</body>
+</html>
